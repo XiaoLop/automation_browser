@@ -1,0 +1,32 @@
+appId: top.xlbrowserpro.appfree
+productName: Auto Browser Free
+directories:
+  buildResources: build
+  output: release
+files:
+  - 'node_modules/**'
+  - 'out/**'
+  - 'package.json'
+  - 'electron-builder.yml'
+  - 'tsconfig.web.tsbuildinfo'
+asarUnpack:
+  - resources/icon.png
+win:
+  target:
+    - nsis
+  artifactName: ${productName}-${version}-setup.${ext}
+nsis:
+  oneClick: true
+  allowToChangeInstallationDirectory: false
+  perMachine: false
+  deleteAppDataOnUninstall: false
+
+publish:
+  - provider: generic
+    url: '' # 与你的 VITE_UPDATE_URL 一致
+    channel: latest
+extraResources:
+  - from: ../../resources/
+    to: ./
+  - from: ./resources/
+    to: ./

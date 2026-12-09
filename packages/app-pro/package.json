@@ -1,0 +1,43 @@
+{
+  "name": "@automation/app-pro",
+  "version": "1.0.1",
+  "description": "Automation Browser - Pro Version",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "chcp 65001 && electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "build:win": "chcp 65001 && npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.web.json",
+    "electron:generate-icons":"electron-icon-builder --input=./resources/icon.png --output=build --flatten"
+  },
+  "dependencies": {
+    "@automation/core": "workspace:*",
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "electron-icon-builder": "^2.0.1",
+    "electron-updater": "^6.3.9",
+    "node-machine-id": "^1.1.12",
+    "systeminformation": "^5.30.7",
+    "vue": "^3.5.25",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-prettier": "3.0.0",
+    "@electron-toolkit/eslint-config-ts": "^3.1.0",
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@types/node": "^22.19.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "^10.6.2",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6",
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^3.1.6"
+  }
+}
